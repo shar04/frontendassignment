@@ -1,0 +1,408 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fff;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== CONTAINER (global) ===== */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: background-color 0.25s, color 0.25s, transform 0.2s;
+  display: inline-block;
+}
+
+.btn.primary {
+  background-color: #ff2e63;
+  color: #fff;
+  border: 1px solid #ff2e63;
+}
+
+.btn.primary:hover {
+  background-color: #d9204b;
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  background-color: transparent;
+  border: 1px solid #ff2e63;
+  color: #ff2e63;
+}
+
+.btn.secondary:hover {
+  background-color: #ff2e63;
+  color: #fff;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+.logo small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #555;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 12px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #ff2e63;
+}
+
+.quote-btn {
+  background-color: #ff2e63;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  background: #FECDD5; /* hero + pink tone */
+  padding: 80px 0;
+  position: relative;
+  overflow: visible;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  /* keep hero in a single row on wide screens; responsive rules below */
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+}
+
+.hero-text .highlight {
+  color: #ff2e63;
+  font-weight: 700;
+}
+
+/* Underline PNG beneath "Deserves A" */
+.hero-text .underline-line {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-text .underline-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 18px; /* adjust to match your PNG */
+  background-image: url('images/Group 4.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  z-index: 1;
+}
+
+.hero-text p {
+  color: #444;
+  margin: 18px 0 28px;
+  font-size: 16px;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+/* hero image + rating and resume count boxes */
+.hero-image {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 420px; /* large visible hero image */
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+/* rating box moved down */
+.rating-box {
+  position: absolute;
+  top: 70%;
+  left: -42px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  z-index: 20;
+  transform: translateY(-50%);
+}
+
+.rating-box h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #1CB098;
+  font-size: 20px;
+  margin: 0;
+}
+
+.rating-box .stars {
+  color: #f7a23c;
+  font-size: 18px;
+}
+
+.resume-count {
+  position: absolute;
+  bottom: 22%;
+  right: -42px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  text-align: center;
+  z-index: 15;
+}
+
+/* small icon in resume-count */
+.resume-count .icon {
+  width: 36px;
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+/* ===== FEATURES SECTION (pink background above "What You Get") ===== */
+.features {
+  background-color: white; /* pink background for the whole "What You Get" area */
+  padding: 80px 0;
+}
+
+.features .container {
+  /* stack header/content vertically here */
+  flex-direction: column;
+  align-items: center;
+}
+
+/* header */
+.features-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 38px;
+}
+.main-heading {
+  display: inline-block;
+  background-color: #ffe0e6; /* light pink box */
+  color: #000; /* black text */
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+.sub-heading {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111;
+  line-height: 1.4;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Keep all feature cards in a single horizontal line (no wrapping). 
+   On smaller screens user can horizontally scroll the row. */
+.feature-grid {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: nowrap; /* IMPORTANT: do not wrap - keep one line */
+  overflow-x: auto;  /* allow horizontal scrolling on narrow screens */
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px; /* room for scroll */
+}
+
+/* hide the small top-decor image if HTML still includes it */
+.feature-card .top-decor {
+  display: none;
+}
+
+/* Single larger image for each card */
+.feature-icon {
+  width: 140px;     /* larger image size */
+  height: auto;
+  display: block;
+  margin: 0 auto 18px; /* center the image */
+}
+
+/* feature card box */
+.feature-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 34px 22px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.28s, box-shadow 0.28s;
+  text-align: center;        /* center content because large image looks best centered */
+  min-width: 260px;          /* ensures cards keep a consistent width */
+  flex: 0 0 260px;           /* DO NOT shrink - keeps the row single-line */
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.feature-card h4 {
+  color: #111;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+/* If viewport is narrow, hero stacks but features still remain horizontally scrollable */
+@media (max-width: 992px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    order: 2;
+  }
+
+  .hero-image {
+    order: 1;
+    margin-bottom: 28px;
+  }
+
+  /* rating & resume count become static stacked elements */
+  .rating-box,
+  .resume-count {
+    position: static;
+    transform: none;
+    margin: 12px auto 0;
+  }
+
+  /* make cards a bit smaller on medium screens but still single-line */
+  .feature-card {
+    min-width: 240px;
+    flex: 0 0 240px;
+  }
+
+  .feature-icon {
+    width: 120px;
+  }
+}
+
+/* small phones: reduce card width but keep horizontal scroll */
+@media (max-width: 600px) {
+  .container {
+    width: 94%;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .feature-card {
+    min-width: 210px;
+    flex: 0 0 210px;
+    padding: 24px 16px;
+  }
+
+  .feature-icon {
+    width: 100px;
+  }
+}
+
+/* Optional: nicer scrollbar styling on WebKit (non-essential) */
+.feature-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.feature-grid::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 8px;
+}
+.feature-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
